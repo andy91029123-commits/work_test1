@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單車租借營收分析與預測平台｜啟動入口</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+    .hero p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.96rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+    .card p {
+      margin: 0 0 18px;
+      color: #475569;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .btn-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.15s;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-secondary {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-secondary:hover { background: #1e293b; }
+    .note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #64748b;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+    code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>🚲 單車租借營收分析與預測平台</h1>
+      <p>資料來源：<code>租車站每日租借統計_精修版_完整版.csv</code> ｜ 模型架構：<code>bike_rental_app.py</code></p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div>
+          <span class="badge badge-blue">推薦｜點選即開・無需伺服器</span>
+          <h2>獨立互動式 HTML 儀表板</h2>
+          <p>
+            已預先計算 6 種機器學習模型（情境 A 與情境 B）評估結果並內嵌完整歷史資料，支援日期/站點篩選、相關係數切換、圖表/表格切換，以及未來 7 天氣象模擬與 CSV 匯出。
+          </p>
+        </div>
+        <div>
+          <a class="btn-link btn-primary" href="bike_rental_dashboard.html">直接開啟 HTML 儀表板 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-amber">本機即時運算｜Streamlit</span>
+          <h2>Streamlit 互動應用程式</h2>
+          <p>
+            執行 <code>bike_rental_app.py</code> 原生 Streamlit 介面，支援動態勾選特徵組合並即時重新訓練 6 種回歸與集成模型。
+          </p>
+        </div>
+        <div>
+          <a class="btn-link btn-secondary" href="http://localhost:8501" target="_blank" rel="noopener">開啟 Streamlit 頁面 (localhost:8501) &rarr;</a>
+          <div class="note">
+            <strong>首次啟動提示：</strong>因瀏覽器安全限制無法直接執行本機 Python，請先於資料夾雙擊 <code>launch_streamlit.bat</code> 啟動服務，再點選上方超連結。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
